@@ -1,0 +1,231 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+  background: #ffe6f2; /* وردي فاتح */
+  position: relative;
+}
+
+/* الخلفية */
+.background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1; /* تحت المحتوى */
+  overflow: hidden;
+}
+
+/* اسم ريتاج */
+.name {
+  position: absolute;
+  color: #ff1a75;
+  font-size: 14px;
+  font-weight: bold;
+  animation: floatName 20s linear infinite;
+}
+
+/* حركة الاسم (تصعد للأعلى) */
+@keyframes floatName {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0.7; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+
+/* القلوب */
+.background::before {
+  content: "❤️ ❤️ ❤️ ❤️ ❤️ ❤️ ❤️ ❤️ ❤️ ❤️";
+  position: absolute;
+  font-size: 20px;
+  color: rgba(255,0,0,0.3);
+  animation: moveHearts 25s linear infinite;
+}
+
+@keyframes moveHearts {
+  0% { transform: translateY(100vh) translateX(0); }
+  100% { transform: translateY(-100vh) translateX(100px); }
+}
+
+/* الهلال */
+.moon {
+  position: absolute;
+  top: 20%;
+  left: 80%;
+  font-size: 80px;
+  color: #ffe066;
+  animation: floatMoon 10s ease-in-out infinite alternate;
+}
+
+@keyframes floatMoon {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(20px) rotate(10deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* المحتوى الرئيسي */
+.navbar {
+  padding: 20px;
+  text-align: center;
+  color: #ff3399;
+  font-size: 22px;
+}
+
+.hero {
+  text-align: center;
+  padding: 150px 20px;
+}
+
+.hero h1 {
+  font-size: 50px;
+  color: #ff3399;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 20px;
+  color: #cc0066;
+}
+.section {
+  padding: 70px 20px;
+  text-align: center;
+  position: relative;
+  z-index: 1; /* فوق الخلفية */
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: rgba(255,255,255,0.8); /* خلفية شفافة للقراءة */
+  width: 300px;
+  padding: 25px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+  transition: 0.3s;
+  border: 2px solid #ffd1e8;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  border: 2px solid #ff3399;
+}
+
+.card h3 {
+  color: #ff3399;
+  margin-bottom: 15px;
+}
+
+.card p {
+  font-size: 16px;
+  line-height: 1.7;
+}
+.section {
+  padding: 70px 20px;
+  text-align: center;
+  position: relative;
+  z-index: 1; /* فوق الخلفية */
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: rgba(255,255,255,0.8); /* شفافة للقراءة */
+  width: 300px;
+  padding: 25px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+  transition: 0.3s;
+  border: 2px solid #ffd1e8;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  border: 2px solid #ff3399;
+}
+
+.card h3 {
+  color: #ff3399;
+  margin-bottom: 15px;
+}
+
+.card p {
+  font-size: 16px;
+  line-height: 1.7;
+}
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ffb3d9;
+  font-size: 16px;
+}
+
+.contact-form textarea {
+  resize: none;
+  height: 120px;
+}
+
+.contact-form button {
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background-color: #ff3399;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact-form button:hover {
+  background-color: #ff66b3;
+}
+.name:nth-child(1) { left: 5%; top: 90%; animation-duration: 15s; }
+.name:nth-child(2) { left: 15%; top: 70%; animation-duration: 18s; }
+.name:nth-child(3) { left: 25%; top: 50%; animation-duration: 20s; }
+.name:nth-child(4) { left: 35%; top: 80%; animation-duration: 22s; }
+/* … أكمل لكل 50 اسم */
+.menu {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 20px;
+  z-index: 2;
+}
+
+.menu a {
+  text-decoration: none;
+  color: #ff3399;
+  font-weight: bold;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(255, 230, 242, 0.8);
+  transition: 0.3s;
+}
+
+.menu a:hover {
+  background: #ff3399;
+  color: white;
+}
